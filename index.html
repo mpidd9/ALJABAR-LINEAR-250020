@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab Aljabar Linier</title>
+  <meta name="description" content="Solver SPL Gauss-Jordan step-by-step, invers matriks, dan Hill Cipher. Project Akhir Aljabar Linier.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Lab Aljabar Linier</h1>
+      <p class="sub">Eliminasi Gauss-Jordan step-by-step, invers matriks, dan Hill Cipher. Semua dihitung dari nol, tanpa library.</p>
+      <div class="tabs" role="tablist" aria-label="Modul">
+        <button role="tab" id="tab-spl" data-panel="panel-spl" aria-selected="true">Solver SPL</button>
+        <button role="tab" id="tab-mx" data-panel="panel-mx" aria-selected="false">Determinan &amp; Invers</button>
+        <button role="tab" id="tab-hill" data-panel="panel-hill" aria-selected="false">Hill Cipher</button>
+        <button role="tab" id="tab-about" data-panel="panel-about" aria-selected="false">Konsep &amp; Kode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===================== MODUL 1: SOLVER SPL ===================== -->
+    <section id="panel-spl" role="tabpanel" aria-labelledby="tab-spl">
+      <div class="card">
+        <h2>Sistem Persamaan Linier &nbsp;A·x = b</h2>
+        <p class="hint">Isi matriks augmented [A | b]. Boleh bilangan bulat, pecahan (<code>2/3</code>), atau desimal (<code>0.5</code>).</p>
+
+        <div class="row">
+          <label>Persamaan
+            <select id="spl-rows"></select>
+          </label>
+          <label>Variabel
+            <select id="spl-cols"></select>
+          </label>
+          <label>Contoh soal
+            <select id="spl-preset"></select>
+          </label>
+        </div>
+
+        <div id="spl-grid" class="grid" aria-label="Matriks augmented"></div>
+        <div id="spl-error" class="error" role="alert" hidden></div>
+
+        <div class="row actions">
+          <button id="spl-solve" class="primary">Mulai langkah demi langkah</button>
+        </div>
+      </div>
+
+      <div id="spl-viewer" class="card viewer" hidden></div>
+    </section>
+
+    <!-- ===================== MODUL 2: DETERMINAN & INVERS ===================== -->
+    <section id="panel-mx" role="tabpanel" aria-labelledby="tab-mx" hidden>
+      <div class="card">
+        <h2>Determinan dan Invers Matriks</h2>
+        <p class="hint">Matriks persegi A. Invers dicari dengan Gauss-Jordan pada [A | I] sampai menjadi [I | A⁻¹].</p>
+
+        <div class="row">
+          <label>Ukuran n × n
+            <select id="mx-size"></select>
+          </label>
+        </div>
+
+        <div id="mx-grid" class="grid" aria-label="Matriks A"></div>
+        <div id="mx-error" class="error" role="alert" hidden></div>
+
+        <div class="row actions">
+          <button id="mx-det">Hitung determinan</button>
+          <button id="mx-inv" class="primary">Cari invers (langkah demi langkah)</button>
+        </div>
+        <div id="mx-det-out" class="result-box" hidden></div>
+      </div>
+
+      <div id="mx-viewer" class="card viewer" hidden></div>
+    </section>
+
+    <!-- ===================== MODUL 3: HILL CIPHER ===================== -->
+    <section id="panel-hill" role="tabpanel" aria-labelledby="tab-hill" hidden>
+      <div class="card">
+        <h2>Hill Cipher</h2>
+        <p class="hint">
+          Huruf A–Z dipetakan ke 0–25. Teks dipotong menjadi blok vektor p, lalu
+          <b>enkripsi: c = K·p (mod 26)</b> dan <b>dekripsi: p = K⁻¹·c (mod 26)</b>.
+          Kunci K harus punya invers modulo 26, yaitu gcd(det K, 26) = 1.
+        </p>
+
+        <div class="row">
+          <label>Ukuran kunci
+            <select id="hill-size"></select>
+          </label>
+        </div>
+
+        <div id="hill-grid" class="grid" aria-label="Matriks kunci K"></div>
+
+        <label class="block">Teks
+          <textarea id="hill-text" rows="3" spellcheck="false">AKU SUKA ALJABAR LINIER</textarea>
+        </label>
+        <p class="hint small">Hanya huruf A–Z yang diproses (spasi dan tanda baca dibuang). Jika panjang teks bukan kelipatan ukuran kunci, ditambah huruf X.</p>
+
+        <div id="hill-error" class="error" role="alert" hidden></div>
+
+        <div class="row actions">
+          <button id="hill-enc" class="primary">Enkripsi</button>
+          <button id="hill-dec">Dekripsi</button>
+        </div>
+      </div>
+
+      <div id="hill-out" class="card" hidden></div>
+    </section>
+
+    <!-- ===================== TENTANG ===================== -->
+    <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <div class="card">
+        <h2>Konsep aljabar linier dan letaknya di kode</h2>
+        <div class="table-scroll">
+          <table class="plain">
+            <thead><tr><th>Konsep</th><th>Penerapan</th><th>Lokasi</th></tr></thead>
+            <tbody>
+              <tr><td>Operasi Baris Elementer (OBE)</td><td>Tukar baris, skalakan baris, tambah kelipatan baris</td><td><code>js/gauss.js</code> · <code>gaussJordan()</code></td></tr>
+              <tr><td>Sistem Persamaan Linier</td><td>Matriks augmented → RREF → solusi tunggal / tak ada / tak hingga</td><td><code>js/gauss.js</code> · <code>solveSystem()</code>, <code>analyzeSystem()</code></td></tr>
+              <tr><td>Rank dan variabel bebas</td><td>Banyak pivot dibanding banyak variabel menentukan jenis solusi</td><td><code>js/gauss.js</code> · <code>analyzeSystem()</code></td></tr>
+              <tr><td>Determinan</td><td>Eliminasi ke bentuk segitiga atas, hasil kali diagonal, tanda berganti tiap tukar baris</td><td><code>js/gauss.js</code> · <code>determinant()</code></td></tr>
+              <tr><td>Invers matriks</td><td>[A | I] → [I | A⁻¹] dengan Gauss-Jordan</td><td><code>js/gauss.js</code> · <code>inverse()</code></td></tr>
+              <tr><td>Perkalian matriks</td><td>C<sub>ij</sub> = Σ A<sub>ik</sub>·B<sub>kj</sub>, dipakai untuk verifikasi A·A⁻¹ = I</td><td><code>js/gauss.js</code> · <code>multiply()</code>, <code>js/hill.js</code> · <code>matMul()</code></td></tr>
+              <tr><td>Determinan kofaktor dan adjoin</td><td>Invers kunci Hill: K⁻¹ = (det K)⁻¹ · adj(K) mod 26</td><td><code>js/hill.js</code> · <code>det()</code>, <code>adjugate()</code>, <code>invertKey()</code></td></tr>
+              <tr><td>Transformasi linier pada vektor</td><td>Tiap blok teks p diubah menjadi K·p</td><td><code>js/hill.js</code> · <code>transformBlocks()</code></td></tr>
+              <tr><td>Aritmetika modular</td><td>Invers modular dengan Algoritma Euclid yang diperluas</td><td><code>js/hill.js</code> · <code>modInverse()</code></td></tr>
+              <tr><td>Aritmetika pecahan exact</td><td>Menghindari galat pembulatan desimal</td><td><code>js/fraction.js</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">Penjelasan lengkap, cara menjalankan, dan catatan untuk ujian lisan ada di <code>README.md</code> dan <code>CATATAN_UJIAN.md</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Project Akhir Aljabar Linier · HTML, CSS, JavaScript murni</footer>
+
+  <script src="js/fraction.js"></script>
+  <script src="js/gauss.js"></script>
+  <script src="js/hill.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
